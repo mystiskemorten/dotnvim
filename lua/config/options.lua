@@ -6,16 +6,5 @@ vim.o.background = "light"
 vim.opt.colorcolumn = "80"
 vim.opt.cmdheight = 0
 
-vim.opt.diffopt = {
-  "internal",
-  "filler",
-  "closeoff",
-  "context:12",
-  "algorithm:histogram",
-  "linematch:200",
-  "indent-heuristic",
-  "iwhite", -- I toggle this one, it doesn't fit all cases.
-}
-
-vim.g.snacks_animate = false
+vim.g.snacks_animate = true
 vim.g.lazyvim_prettier_needs_config = true

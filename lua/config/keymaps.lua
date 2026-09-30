@@ -6,8 +6,8 @@
 vim.keymap.set("n", "J", "mzJ`z")
 
 -- Jump p/down in file by 10 lines
-vim.keymap.set("n", "<C-d>", "<C-d>zz")
-vim.keymap.set("n", "<C-u>", "<C-u>zz")
+-- vim.keymap.set("n", "<C-d>", "zz<C-d>")
+-- vim.keymap.set("n", "<C-u>", "zz<C-u>")
 
 -- Next and prev search result
 vim.keymap.set("n", "n", "nzzzv")
