@@ -15,6 +15,7 @@ return {
         enabled = false,
       },
       picker = {
+        root = false,
         layout = {
           preset = "vertical_fullscreen",
         },
