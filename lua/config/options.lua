@@ -3,7 +3,8 @@
 -- Add any additional options here
 
 vim.o.background = "light"
-vim.opt.colorcolumn = "80"
+vim.opt.colorcolumn = "+1"
+vim.opt.textwidth = 80
 vim.opt.cmdheight = 0
 
 vim.g.snacks_animate = true
