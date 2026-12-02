@@ -65,3 +65,42 @@ vim.keymap.set("n", "<M-1>", "<cmd>silent !tmux neww tmux-session-jump 1<CR>")
 vim.keymap.set("n", "<M-2>", "<cmd>silent !tmux neww tmux-session-jump 2<CR>")
 vim.keymap.set("n", "<M-3>", "<cmd>silent !tmux neww tmux-session-jump 3<CR>")
 vim.keymap.set("n", "<M-4>", "<cmd>silent !tmux neww tmux-session-jump 4<CR>")
+
+local function git(args)
+  local out = vim.fn.systemlist(args)
+  return vim.v.shell_error == 0 and out[1] or nil
+end
+
+local function current_branch()
+  return git("git branch --show-current")
+end
+
+local function base_branch()
+  local branch = current_branch()
+  return (branch and git("git config --get branch." .. branch .. ".base")) or "main"
+end
+
+local function diff_against(base)
+  local mb = git("git merge-base HEAD " .. base)
+  if not mb then
+    vim.notify("No merge-base with " .. base, vim.log.levels.ERROR)
+    return
+  end
+  require("gitsigns").change_base(mb, true)
+  vim.notify("Gitsigns base: " .. base)
+end
+
+vim.keymap.set("n", "<leader>gm", function()
+  diff_against(base_branch())
+end, { desc = "Gitsigns: diff against this branch's base (default main)" })
+
+vim.keymap.set("n", "<leader>gB", function()
+  local branches = vim.fn.systemlist("git for-each-ref --format=%(refname:short) refs/heads")
+  vim.ui.select(branches, { prompt = "Base branch for " .. current_branch() }, function(choice)
+    if not choice then
+      return
+    end
+    vim.fn.system({ "git", "config", "branch." .. current_branch() .. ".base", choice })
+    diff_against(choice)
+  end)
+end, { desc = "Gitsigns: pick and remember base branch" })
