@@ -86,6 +86,18 @@ end, { desc = "Jump" })
 -- Trim space
 map("n", "J", "mzJ`z")
 
+-- Half-page scroll that ends with the cursor centered. Both steps run in one
+-- function, so smooth scrolling sees a single view change and animates it
+-- once. (As a key mapping like "<C-d>zz", snacks starts animating after the
+-- first key and the second one scrolls from the wrong place.)
+local function scroll_centered(keys)
+  return function()
+    vim.cmd("normal! " .. vim.keycode(keys) .. "zz")
+  end
+end
+map("n", "<C-d>", scroll_centered("<C-d>"), { desc = "Half Page Down (centered)" })
+map("n", "<C-u>", scroll_centered("<C-u>"), { desc = "Half Page Up (centered)" })
+
 -- Next and prev search result
 map("n", "n", "nzzzv")
 map("n", "N", "Nzzzv")
