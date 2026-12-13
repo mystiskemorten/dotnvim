@@ -73,8 +73,13 @@ conform.setup({
   },
   -- Java, Python, TOML and others without a formatter above use their LSP server.
   default_format_opts = { lsp_format = "fallback" },
-  format_on_save = function()
+  format_on_save = function(buf)
     if vim.g.autoformat == false then
+      return nil
+    end
+    -- Java is only read, and jdtls' Eclipse style differs from the team's code.
+    -- <leader>cf still formats by hand.
+    if vim.bo[buf].filetype == "java" then
       return nil
     end
     return { timeout_ms = 3000, lsp_format = "fallback" }

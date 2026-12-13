@@ -204,3 +204,12 @@ Not ported from LazyVim (add if missed):
 - Added nvim-treesitter-context (toggle `<leader>ut`).
 - brygga: `<leader>as` sends the file, or the visual selection, to Claude.
 - Dropped 99 (unused) and render-markdown (try without; add back if missed).
+
+## Feedback after first try (2026-12-13)
+
+- Smooth scrolling back on (snacks scroll, as in LazyVim).
+- `s` rewritten closer to flash.nvim (read from its source): any number of
+  characters, labels after the first one placed right after each match,
+  letters that could continue a match are never labels, upper case labels too,
+  labels stay put while typing, `<CR>` jumps to the next match, `<BS>` works.
+  Not copied on purpose: dimming, other windows, f/t char mode, S/r/R.
