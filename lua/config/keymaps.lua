@@ -27,6 +27,8 @@ map("n", "]d", jump_diagnostic(1), { desc = "Next Diagnostic" })
 map("n", "[d", jump_diagnostic(-1), { desc = "Prev Diagnostic" })
 map("n", "]e", jump_diagnostic(1, vim.diagnostic.severity.ERROR), { desc = "Next Error" })
 map("n", "[e", jump_diagnostic(-1, vim.diagnostic.severity.ERROR), { desc = "Prev Error" })
+map("n", "]w", jump_diagnostic(1, vim.diagnostic.severity.WARN), { desc = "Next Warning" })
+map("n", "[w", jump_diagnostic(-1, vim.diagnostic.severity.WARN), { desc = "Prev Warning" })
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 
 -- [q and ]q for the quickfix list are Neovim defaults.
@@ -61,6 +63,14 @@ map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit All" })
 map("n", "<leader>l", function()
   vim.pack.update()
 end, { desc = "Update Plugins" })
+
+-- Incremental selection with Neovim's built-in treesitter node objects:
+-- <C-Space> selects the node under the cursor and grows to its parent on
+-- every press, <BS> shrinks back to the child. (an/in are Neovim defaults,
+-- hence remap.)
+map("n", "<C-Space>", "van", { remap = true, desc = "Treesitter Incremental Selection" })
+map({ "x", "o" }, "<C-Space>", "an", { remap = true, desc = "Treesitter Incremental Selection" })
+map("x", "<BS>", "in", { remap = true, desc = "Treesitter Shrink Selection" })
 
 -- Replaces flash.nvim's s.
 map({ "n", "x", "o" }, "s", function()
@@ -110,13 +120,6 @@ map("n", "<leader>fy", function()
   vim.fn.setreg("+", reference)
   print(reference)
 end, { silent = true, desc = "Copy file:line" })
-
--- tmux
-map("n", "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
-map("n", "<M-1>", "<cmd>silent !tmux neww tmux-session-jump 1<CR>")
-map("n", "<M-2>", "<cmd>silent !tmux neww tmux-session-jump 2<CR>")
-map("n", "<M-3>", "<cmd>silent !tmux neww tmux-session-jump 3<CR>")
-map("n", "<M-4>", "<cmd>silent !tmux neww tmux-session-jump 4<CR>")
 
 -- Code review against the branch this one was made from (see lua/review.lua)
 local review = require("review")

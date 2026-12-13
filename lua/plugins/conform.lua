@@ -90,6 +90,11 @@ vim.keymap.set({ "n", "x" }, "<leader>cf", function()
   conform.format()
 end, { desc = "Format" })
 
+-- Formats code embedded in another language, e.g. SQL or GraphQL in strings.
+vim.keymap.set({ "n", "x" }, "<leader>cF", function()
+  conform.format({ formatters = { "injected" }, timeout_ms = 3000 })
+end, { desc = "Format Injected Langs" })
+
 Snacks.toggle
   .new({
     name = "Auto Format",

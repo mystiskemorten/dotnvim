@@ -79,6 +79,10 @@ vim.lsp.enable({
   "yamlls",
 })
 
+vim.keymap.set("n", "<leader>cl", function()
+  Snacks.picker.lsp_config()
+end, { desc = "Lsp Info" })
+
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(event)
     local function map(mode, lhs, rhs, desc, opts)
@@ -102,11 +106,47 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "gD", vim.lsp.buf.declaration, "Goto Declaration")
     map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code Action")
     map("n", "<leader>cr", vim.lsp.buf.rename, "Rename")
+    map("n", "<leader>cA", function()
+      vim.lsp.buf.code_action({ apply = true, context = { only = { "source" }, diagnostics = {} } })
+    end, "Source Action")
+    map("n", "gK", vim.lsp.buf.signature_help, "Signature Help")
+    map("i", "<C-k>", vim.lsp.buf.signature_help, "Signature Help")
+
+    local client = vim.lsp.get_client_by_id(event.data.client_id)
+    if not client then
+      return
+    end
 
     -- Inlay hints on by default, as in LazyVim. Toggle with <leader>uh.
-    local client = vim.lsp.get_client_by_id(event.data.client_id)
-    if client and client:supports_method("textDocument/inlayHint") then
+    if client:supports_method("textDocument/inlayHint") then
       vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
+    end
+
+    if client:supports_method("textDocument/codeLens") then
+      map({ "n", "x" }, "<leader>cc", vim.lsp.codelens.run, "Run Codelens")
+    end
+
+    if client:supports_method("workspace/willRenameFiles") or client:supports_method("workspace/didRenameFiles") then
+      map("n", "<leader>cR", function()
+        Snacks.rename.rename_file()
+      end, "Rename File")
+    end
+
+    -- Jump between highlighted references of the word under the cursor.
+    -- Alt versions wrap around at the end of the file.
+    if client:supports_method("textDocument/documentHighlight") then
+      map("n", "]]", function()
+        Snacks.words.jump(vim.v.count1)
+      end, "Next Reference")
+      map("n", "[[", function()
+        Snacks.words.jump(-vim.v.count1)
+      end, "Prev Reference")
+      map("n", "<M-n>", function()
+        Snacks.words.jump(vim.v.count1, true)
+      end, "Next Reference")
+      map("n", "<M-p>", function()
+        Snacks.words.jump(-vim.v.count1, true)
+      end, "Prev Reference")
     end
   end,
 })
