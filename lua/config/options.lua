@@ -25,6 +25,7 @@ opt.wrap = false
 opt.showmode = false -- lualine shows the mode
 opt.timeoutlen = 300 -- how fast which-key pops up
 opt.confirm = true -- ask to save instead of failing on :q
+opt.shortmess:append({ I = true }) -- empty start screen, no intro message
 
 -- Your own.
 opt.background = "light"

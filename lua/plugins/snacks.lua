@@ -31,6 +31,7 @@ require("snacks").setup({
     },
   },
   words = { enabled = true }, -- highlight references to the word under the cursor
+  scroll = { enabled = true }, -- smooth scrolling, as in LazyVim
   indent = { enabled = true }, -- indent guides
   scope = { enabled = true }, -- highlight the current block
 })
@@ -64,6 +65,9 @@ end, "Grep")
 map("n", "<leader>-", function()
   Snacks.picker.grep()
 end, "Grep")
+map("n", "<leader>sb", function()
+  Snacks.picker.lines()
+end, "Buffer Lines")
 map("n", "<leader>sh", function()
   Snacks.picker.help()
 end, "Help Pages")

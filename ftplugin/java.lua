@@ -1,5 +1,6 @@
 -- Minimal Java: jdtls with the project root at the nearest pom.xml.
--- No debugger and no test runner. Lombok is loaded for projects that use it.
+-- Only used to navigate code: no debugger, no test runner, no format on save
+-- (see lua/plugins/conform.lua). Lombok is loaded for projects that use it.
 
 -- Only real files. Library classes (jdt://) are attached by nvim-jdtls itself,
 -- and buffers like gitsigns:// are not projects.
@@ -31,4 +32,13 @@ require("jdtls").start_or_attach({
   },
   root_dir = root_dir,
   capabilities = require("blink.cmp").get_lsp_capabilities(),
+  settings = {
+    java = {
+      -- gd into a dependency shows its real source instead of decompiled code.
+      maven = { downloadSources = true },
+      -- Only used for navigation: no background builds. Compile errors show
+      -- up after a save instead of while typing.
+      autobuild = { enabled = false },
+    },
+  },
 })
