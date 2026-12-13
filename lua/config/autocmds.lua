@@ -28,13 +28,14 @@ vim.api.nvim_create_autocmd("BufReadPost", {
   end,
 })
 
--- q closes help, quickfix and similar windows.
+-- q closes help, quickfix and similar windows. Man pages have their own q.
+-- :quit rather than :close, so q also works when it is the last window.
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("close_with_q"),
-  pattern = { "help", "qf", "man", "checkhealth", "gitsigns-blame" },
+  pattern = { "help", "qf", "checkhealth", "gitsigns-blame" },
   callback = function(event)
     vim.bo[event.buf].buflisted = false
-    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = event.buf, silent = true, desc = "Close" })
+    vim.keymap.set("n", "q", "<cmd>quit<cr>", { buffer = event.buf, silent = true, desc = "Close" })
   end,
 })
 
@@ -59,21 +60,35 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- From LazyVim's dotfiles extra: .env.local etc. are shell files.
+-- Filetypes from LazyVim's dotfiles extra, plus docker compose files so the
+-- compose language server attaches.
 vim.filetype.add({
+  filename = {
+    ["vifmrc"] = "vim",
+    ["compose.yaml"] = "yaml.docker-compose",
+    ["compose.yml"] = "yaml.docker-compose",
+    ["docker-compose.yaml"] = "yaml.docker-compose",
+    ["docker-compose.yml"] = "yaml.docker-compose",
+  },
+  extension = { rasi = "rasi", rofi = "rasi", wofi = "rasi" },
   pattern = {
+    [".*/waybar/config"] = "jsonc",
+    [".*/mako/config"] = "dosini",
+    [".*/kitty/.+%.conf"] = "kitty",
     ["%.env%.[%w_.-]+"] = "sh",
   },
 })
+vim.treesitter.language.register("bash", "kitty")
+vim.treesitter.language.register("yaml", "yaml.docker-compose")
 
 -- ── Your own ───────────────────────────────────────────────────────────────
 
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("markdown_notes"),
   pattern = { "markdown" },
-  callback = function()
-    if vim.fn.expand("%:t") == "NOTES.md" then
-      vim.diagnostic.enable(false)
+  callback = function(event)
+    if vim.fs.basename(event.file) == "NOTES.md" then
+      vim.diagnostic.enable(false, { bufnr = event.buf })
       vim.opt_local.spell = false
     else
       vim.opt_local.spelllang = "nb,en"

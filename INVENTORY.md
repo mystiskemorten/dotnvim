@@ -175,6 +175,32 @@ Pinned Mason tools (in `lua/plugins/mason.lua`):
 - jdtls v1.63.0: the registry's current snapshot link returned 404. Unpin when it's fixed.
 
 Not ported from LazyVim (add if missed):
-- gitsigns hunk keymaps (`]h`, `[h`, `<leader>gh*`)
 - treesitter folding
 - snacks statuscolumn, input, notifier, bigfile
+
+## Fable review fixes and review workflow (2026-12-13)
+
+- Fixed all 13 findings from the Fable review (filetype detection order, NOTES.md
+  disabling diagnostics everywhere, jump labels off-screen, `c` + cancelled `s`
+  entering insert, `q` in man pages, treesitter indent without indent queries,
+  Norwegian spell file, jdtls on non-file buffers, silent Mason/git failures,
+  deprecated diagnostic float, docker compose and dotfile filetypes).
+- 99 moved from `<leader>9*` to `<leader>a*`, so `<leader>9` is quickfix entry 9.
+- Known limit: `.` after `ds…` asks for a new target instead of repeating.
+- Added back for code review: `<leader>gs` git status, `<leader>gd` diff hunks,
+  `<leader>gD` diff against origin, `<leader>gb` git log for line (as LazyVim),
+  and all LazyVim gitsigns keymaps (`]h` `[h` `]H` `[H`, `<leader>gh*`, `ih`).
+
+## Review workflow changes (2026-12-13)
+
+- Review base (`lua/review.lua`): the branch saved with `<leader>gM`, otherwise
+  `origin/HEAD`. Kept from the old `gm`: a branch made from a feature branch is
+  reviewed against that feature branch.
+- `<leader>gD` lists all changes since the review base (committed or not) and
+  points gitsigns at the same merge-base, so `<leader>gm` is rarely needed.
+  `<leader>gm` still applies the base without the picker. `<leader>gr` sets
+  gitsigns back to the index.
+- `<leader>ghd`: side-by-side diff of the file against the review base.
+- Added nvim-treesitter-context (toggle `<leader>ut`).
+- brygga: `<leader>as` sends the file, or the visual selection, to Claude.
+- Dropped 99 (unused) and render-markdown (try without; add back if missed).

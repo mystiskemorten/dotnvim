@@ -57,7 +57,11 @@ local function install_missing(tool)
   end)
 end
 
-registry.refresh(function()
+registry.refresh(function(success)
+  if not success then
+    vim.notify("Mason: could not refresh the registry, skipped installing missing tools", vim.log.levels.ERROR)
+    return
+  end
   for _, tool in ipairs(tools) do
     install_missing(tool)
   end

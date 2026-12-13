@@ -22,7 +22,6 @@ vim.pack.add({
   github("MunifTanjim/nui.nvim"),
   github("folke/noice.nvim"),
   github("folke/which-key.nvim"),
-  github("MeanderingProgrammer/render-markdown.nvim"),
 
   -- Editing and navigation
   github("folke/snacks.nvim"),
@@ -33,6 +32,7 @@ vim.pack.add({
 
   -- Languages
   github("nvim-treesitter/nvim-treesitter"),
+  github("nvim-treesitter/nvim-treesitter-context"),
   github("neovim/nvim-lspconfig"),
   github("mason-org/mason.nvim"),
   github("folke/lazydev.nvim"),
@@ -42,7 +42,6 @@ vim.pack.add({
   github("mfussenegger/nvim-jdtls"),
 
   -- Claude
-  github("ThePrimeagen/99"),
   { src = github("ThorstenRhau/brygga.nvim"), version = vim.version.range("*") },
 }, { confirm = false })
 
@@ -53,11 +52,11 @@ require("plugins.snacks")
 require("plugins.lualine")
 require("plugins.noice")
 require("plugins.which-key")
-require("plugins.render-markdown")
 require("plugins.oil")
 require("plugins.gitsigns")
 require("plugins.blink")
 require("plugins.treesitter")
+require("plugins.treesitter-context")
 require("plugins.lazydev")
 require("plugins.mason")
 require("plugins.conform")

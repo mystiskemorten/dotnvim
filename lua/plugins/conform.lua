@@ -6,7 +6,12 @@ local function has_prettier_config(_, ctx)
   if cached ~= nil then
     return cached
   end
+  -- Exit code 0: config found. 1: no config. Anything else is a real error.
   local result = vim.system({ "prettier", "--find-config-path", ctx.filename }):wait()
+  if result.code > 1 then
+    vim.notify("prettier --find-config-path failed: " .. result.stderr, vim.log.levels.ERROR)
+    return false
+  end
   local found = result.code == 0
   vim.b[ctx.buf].has_prettier_config = found
   return found
