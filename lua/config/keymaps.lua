@@ -14,9 +14,13 @@ map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase Window W
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 map({ "i", "n", "s" }, "<Esc>", "<cmd>noh<cr><esc>", { desc = "Escape and Clear hlsearch" })
 
+local function open_diagnostic_float(_, bufnr)
+  vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+end
+
 local function jump_diagnostic(count, severity)
   return function()
-    vim.diagnostic.jump({ count = count, severity = severity, float = true })
+    vim.diagnostic.jump({ count = count, severity = severity, on_jump = open_diagnostic_float })
   end
 end
 map("n", "]d", jump_diagnostic(1), { desc = "Next Diagnostic" })
@@ -114,42 +118,9 @@ map("n", "<M-2>", "<cmd>silent !tmux neww tmux-session-jump 2<CR>")
 map("n", "<M-3>", "<cmd>silent !tmux neww tmux-session-jump 3<CR>")
 map("n", "<M-4>", "<cmd>silent !tmux neww tmux-session-jump 4<CR>")
 
--- Gitsigns: diff against the branch this branch was made from
-local function git(args)
-  local out = vim.fn.systemlist(args)
-  return vim.v.shell_error == 0 and out[1] or nil
-end
-
-local function current_branch()
-  return git("git branch --show-current")
-end
-
-local function base_branch()
-  local branch = current_branch()
-  return (branch and git("git config --get branch." .. branch .. ".base")) or "main"
-end
-
-local function diff_against(base)
-  local mb = git("git merge-base HEAD " .. base)
-  if not mb then
-    vim.notify("No merge-base with " .. base, vim.log.levels.ERROR)
-    return
-  end
-  require("gitsigns").change_base(mb, true)
-  vim.notify("Gitsigns base: " .. base)
-end
-
-map("n", "<leader>gm", function()
-  diff_against(base_branch())
-end, { desc = "Gitsigns: diff against this branch's base (default main)" })
-
-map("n", "<leader>gM", function()
-  local branches = vim.fn.systemlist("git for-each-ref --format=%(refname:short) refs/heads")
-  vim.ui.select(branches, { prompt = "Base branch for " .. current_branch() }, function(choice)
-    if not choice then
-      return
-    end
-    vim.fn.system({ "git", "config", "branch." .. current_branch() .. ".base", choice })
-    diff_against(choice)
-  end)
-end, { desc = "Gitsigns: pick and remember base branch" })
+-- Code review against the branch this one was made from (see lua/review.lua)
+local review = require("review")
+map("n", "<leader>gD", review.start, { desc = "Review: changes since base (also sets gitsigns)" })
+map("n", "<leader>gm", review.apply_signs, { desc = "Review: gitsigns against base" })
+map("n", "<leader>gM", review.pick_base, { desc = "Review: pick and remember base branch" })
+map("n", "<leader>gr", review.stop, { desc = "Review: gitsigns back to index" })

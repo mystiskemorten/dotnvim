@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "99": {
-      "rev": "c17422457027c913c76c75a921fca1e623d2678e",
-      "src": "https://github.com/ThePrimeagen/99"
-    },
     "SchemaStore.nvim": {
       "rev": "fedd44cc5302fb574bee8342e076df752d3873e8",
       "src": "https://github.com/b0o/SchemaStore.nvim"
@@ -70,13 +66,13 @@
       "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
+    "nvim-treesitter-context": {
+      "rev": "67f432e59ebddc2a65535b81750cb68e73d11e01",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
+    },
     "oil.nvim": {
       "rev": "a4f13bead0adbae0744ed8b9920144c9852e8a0f",
       "src": "https://github.com/stevearc/oil.nvim"
-    },
-    "render-markdown.nvim": {
-      "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
-      "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
     "rose-pine": {
       "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",

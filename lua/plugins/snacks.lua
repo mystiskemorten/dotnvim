@@ -99,15 +99,23 @@ map({ "n", "x" }, "<leader>gY", function()
   })
 end, "Git Browse (copy)")
 map("n", "<leader>gb", function()
-  Snacks.git.blame_line()
+  Snacks.picker.git_log_line()
 end, "Git Blame Line")
+-- Code review: what changed, browsed in the picker's diff preview.
+-- <leader>gD (changes since the review base) is in config/keymaps.lua.
+map("n", "<leader>gs", function()
+  Snacks.picker.git_status()
+end, "Git Status")
+map("n", "<leader>gd", function()
+  Snacks.picker.git_diff()
+end, "Git Diff (hunks)")
 
 -- Buffers
 map("n", "<leader>bd", function()
   Snacks.bufdelete()
 end, "Delete Buffer")
 
--- UI toggles. <leader>uf (format) and <leader>um (markdown) live with their plugins.
+-- UI toggles. <leader>uf (format) and <leader>ut (context) live with their plugins.
 Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
 Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")
 Snacks.toggle.option("relativenumber", { name = "Relative Number" }):map("<leader>uL")

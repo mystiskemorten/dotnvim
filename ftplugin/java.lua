@@ -1,6 +1,13 @@
 -- Minimal Java: jdtls with the project root at the nearest pom.xml.
 -- No debugger and no test runner. Lombok is loaded for projects that use it.
 
+-- Only real files. Library classes (jdt://) are attached by nvim-jdtls itself,
+-- and buffers like gitsigns:// are not projects.
+local file = vim.api.nvim_buf_get_name(0)
+if vim.bo.buftype ~= "" or file:match("^%a[%w+.-]*://") then
+  return
+end
+
 local root_dir = vim.fs.root(0, "pom.xml")
 if not root_dir then
   vim.notify("jdtls not started: no pom.xml above this file", vim.log.levels.WARN)
