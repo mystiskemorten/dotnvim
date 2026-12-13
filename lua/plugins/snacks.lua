@@ -1,0 +1,120 @@
+require("snacks").setup({
+  picker = {
+    layout = {
+      preset = "vertical_fullscreen",
+    },
+    layouts = {
+      vertical_fullscreen = {
+        layout = {
+          backdrop = false,
+          box = "vertical",
+          border = false,
+          title = "{title} {live} {flags}",
+          title_pos = "center",
+          {
+            win = "input",
+            height = 1,
+            border = "bottom",
+          },
+          {
+            win = "list",
+            border = "none",
+          },
+          {
+            win = "preview",
+            title = "{preview}",
+            border = "top",
+            height = 0.8,
+          },
+        },
+      },
+    },
+  },
+  words = { enabled = true }, -- highlight references to the word under the cursor
+  indent = { enabled = true }, -- indent guides
+  scope = { enabled = true }, -- highlight the current block
+})
+
+local function map(mode, lhs, rhs, desc)
+  vim.keymap.set(mode, lhs, rhs, { desc = desc })
+end
+
+-- Picker (a short set; add more when you miss one)
+map("n", "<leader><space>", function()
+  Snacks.picker.files()
+end, "Find Files")
+map("n", "<leader>ff", function()
+  Snacks.picker.files()
+end, "Find Files")
+map("n", "<leader>fr", function()
+  Snacks.picker.recent()
+end, "Recent Files")
+map("n", "<leader>,", function()
+  Snacks.picker.buffers()
+end, "Buffers")
+map("n", "<leader>fb", function()
+  Snacks.picker.buffers()
+end, "Buffers")
+map("n", "<leader>/", function()
+  Snacks.picker.grep()
+end, "Grep")
+map("n", "<leader>sg", function()
+  Snacks.picker.grep()
+end, "Grep")
+map("n", "<leader>-", function()
+  Snacks.picker.grep()
+end, "Grep")
+map("n", "<leader>sh", function()
+  Snacks.picker.help()
+end, "Help Pages")
+map("n", "<leader>sk", function()
+  Snacks.picker.keymaps()
+end, "Keymaps")
+map("n", "<leader>sd", function()
+  Snacks.picker.diagnostics()
+end, "Diagnostics")
+map("n", "<leader>sD", function()
+  Snacks.picker.diagnostics_buffer()
+end, "Buffer Diagnostics")
+map("n", "<leader>ss", function()
+  Snacks.picker.lsp_symbols()
+end, "LSP Symbols")
+map("n", "<leader>sS", function()
+  Snacks.picker.lsp_workspace_symbols()
+end, "LSP Workspace Symbols")
+map("n", "<leader>sR", function()
+  Snacks.picker.resume()
+end, "Resume Last Picker")
+
+-- Git
+map({ "n", "x" }, "<leader>gB", function()
+  Snacks.gitbrowse()
+end, "Git Browse (open)")
+map({ "n", "x" }, "<leader>gY", function()
+  Snacks.gitbrowse({
+    open = function(url)
+      vim.fn.setreg("+", url)
+    end,
+    notify = false,
+  })
+end, "Git Browse (copy)")
+map("n", "<leader>gb", function()
+  Snacks.git.blame_line()
+end, "Git Blame Line")
+
+-- Buffers
+map("n", "<leader>bd", function()
+  Snacks.bufdelete()
+end, "Delete Buffer")
+
+-- UI toggles. <leader>uf (format) and <leader>um (markdown) live with their plugins.
+Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
+Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")
+Snacks.toggle.option("relativenumber", { name = "Relative Number" }):map("<leader>uL")
+Snacks.toggle.line_number():map("<leader>ul")
+Snacks.toggle.diagnostics():map("<leader>ud")
+Snacks.toggle.option("conceallevel", { off = 0, on = 2, name = "Conceal" }):map("<leader>uc")
+Snacks.toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):map("<leader>ub")
+Snacks.toggle.treesitter():map("<leader>uT")
+Snacks.toggle.inlay_hints():map("<leader>uh")
+Snacks.toggle.indent():map("<leader>ug")

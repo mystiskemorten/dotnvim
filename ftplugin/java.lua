@@ -1,0 +1,27 @@
+-- Minimal Java: jdtls with the project root at the nearest pom.xml.
+-- No debugger and no test runner. Lombok is loaded for projects that use it.
+
+local root_dir = vim.fs.root(0, "pom.xml")
+if not root_dir then
+  vim.notify("jdtls not started: no pom.xml above this file", vim.log.levels.WARN)
+  return
+end
+
+-- One jdtls workspace per project. The hash keeps two modules with the same
+-- folder name (e.g. kompetanse in two repos) apart.
+local project_id = vim.fn.fnamemodify(root_dir, ":t") .. "-" .. vim.fn.sha256(root_dir):sub(1, 8)
+local cache_dir = vim.fn.stdpath("cache") .. "/jdtls/" .. project_id
+local lombok_jar = vim.fn.expand("$MASON/share/jdtls/lombok.jar")
+
+require("jdtls").start_or_attach({
+  cmd = {
+    "jdtls",
+    "--jvm-arg=-javaagent:" .. lombok_jar,
+    "-configuration",
+    cache_dir .. "/config",
+    "-data",
+    cache_dir .. "/workspace",
+  },
+  root_dir = root_dir,
+  capabilities = require("blink.cmp").get_lsp_capabilities(),
+})
