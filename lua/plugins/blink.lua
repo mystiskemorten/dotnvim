@@ -13,6 +13,25 @@ require("blink.cmp").setup({
       enabled = true,
     },
   },
+  -- Command-line completion as in LazyVim: the menu only pops up for
+  -- : commands (not / searches), nothing is preselected, and <Left>/<Right>
+  -- keep moving the cursor instead of selecting items.
+  cmdline = {
+    keymap = {
+      preset = "cmdline",
+      ["<Right>"] = false,
+      ["<Left>"] = false,
+    },
+    completion = {
+      list = { selection = { preselect = false } },
+      menu = {
+        auto_show = function()
+          return vim.fn.getcmdtype() == ":"
+        end,
+      },
+      ghost_text = { enabled = true },
+    },
+  },
   sources = {
     default = { "lazydev", "lsp", "path", "snippets", "buffer" },
     providers = {

@@ -69,3 +69,15 @@ gitsigns.setup({
   },
   on_attach = on_attach,
 })
+
+Snacks.toggle
+  .new({
+    name = "Git Signs",
+    get = function()
+      return require("gitsigns.config").config.signcolumn
+    end,
+    set = function(enabled)
+      gitsigns.toggle_signs(enabled)
+    end,
+  })
+  :map("<leader>uG")

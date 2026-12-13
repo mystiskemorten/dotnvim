@@ -1,6 +1,8 @@
 -- Mason installs the tools below into this config's own data folder.
 require("mason").setup()
 
+vim.keymap.set("n", "<leader>cm", "<cmd>Mason<cr>", { desc = "Mason" })
+
 local tools = {
   -- LSP servers
   "bash-language-server",
