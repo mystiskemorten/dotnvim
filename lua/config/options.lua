@@ -5,6 +5,7 @@ opt.number = true
 opt.relativenumber = true
 opt.signcolumn = "yes"
 opt.scrolloff = 4
+opt.smoothscroll = true -- scroll wrapped lines by screen row; smooth scrolling stutters without it
 opt.smartindent = true
 opt.expandtab = true
 opt.shiftwidth = 2
