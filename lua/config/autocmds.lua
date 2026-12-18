@@ -4,10 +4,11 @@ local function augroup(name)
   return vim.api.nvim_create_augroup(name, { clear = true })
 end
 
-vim.api.nvim_create_autocmd("TextYankPost", {
-  group = augroup("highlight_yank"),
+-- Briefly highlight yanked and pasted text.
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+  group = augroup("highlight_yank_put"),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
@@ -36,16 +37,6 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function(event)
     vim.bo[event.buf].buflisted = false
     vim.keymap.set("n", "q", "<cmd>quit<cr>", { buffer = event.buf, silent = true, desc = "Close" })
-  end,
-})
-
--- Reload files changed outside Neovim.
-vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
-  group = augroup("checktime"),
-  callback = function()
-    if vim.o.buftype ~= "nofile" then
-      vim.cmd.checktime()
-    end
   end,
 })
 

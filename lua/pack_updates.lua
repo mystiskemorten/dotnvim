@@ -86,10 +86,7 @@ function M.check()
     table.sort(found)
     outdated = found
     if #failed > 0 then
-      vim.notify(
-        "Could not check for updates:\n" .. table.concat(failed, "\n"),
-        vim.log.levels.WARN
-      )
+      vim.notify("Could not check for updates:\n" .. table.concat(failed, "\n"), vim.log.levels.WARN)
     end
     require("lualine").refresh()
   end
