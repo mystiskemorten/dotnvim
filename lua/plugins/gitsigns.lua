@@ -51,7 +51,7 @@ local function on_attach(buffer)
 end
 
 local bar = { text = "▎" }
-local triangle = { text = "" }
+local triangle = { text = "" }
 
 gitsigns.setup({
   signs = {
