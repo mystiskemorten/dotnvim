@@ -1,6 +1,6 @@
 local conform = require("conform")
 
--- Only use prettier in projects that have a prettier config (as you had in LazyVim).
+-- Only use prettier in projects that have a prettier config.
 local function has_prettier_config(_, ctx)
   local cached = vim.b[ctx.buf].has_prettier_config
   if cached ~= nil then

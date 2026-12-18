@@ -1,7 +1,5 @@
 local map = vim.keymap.set
 
--- ── Carried over from LazyVim ──────────────────────────────────────────────
-
 map("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window" })
 map("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window" })
@@ -48,7 +46,7 @@ map("n", "<leader>xq", function()
   end
 end, { desc = "Toggle Quickfix List" })
 
--- Replaces harpoon: <leader>1-9 jump to that quickfix entry while the list is open.
+-- <leader>1-9 jump to that quickfix entry while the list is open.
 for entry = 1, 9 do
   map("n", "<leader>" .. entry, function()
     if not quickfix_is_open() then
@@ -76,12 +74,10 @@ map("n", "<C-Space>", "van", { remap = true, desc = "Treesitter Incremental Sele
 map({ "x", "o" }, "<C-Space>", "an", { remap = true, desc = "Treesitter Incremental Selection" })
 map("x", "<BS>", "in", { remap = true, desc = "Treesitter Shrink Selection" })
 
--- Replaces flash.nvim's s.
+-- Jump to a label (see lua/jump.lua).
 map({ "n", "x", "o" }, "s", function()
   require("jump").jump()
 end, { desc = "Jump" })
-
--- ── Your own ───────────────────────────────────────────────────────────────
 
 -- Trim space
 map("n", "J", "mzJ`z")

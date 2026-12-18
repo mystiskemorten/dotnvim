@@ -1,5 +1,5 @@
 -- Counts plugins that vim.pack.update() would move to a newer revision, for
--- the statusline (like lazy.nvim's update checker).
+-- the statusline.
 --
 -- Asks each plugin's remote with `git ls-remote`, so nothing on disk changes.
 -- The target revision is picked the way vim.pack picks it:

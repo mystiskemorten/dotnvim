@@ -1,6 +1,3 @@
--- Statusline laid out like LazyVim's, with your own separators, theme and
--- the location/progress you had at the right.
-
 -- Path relative to the working directory, shortened to its last 3 parts.
 -- [+] marks unsaved changes.
 local function pretty_path()

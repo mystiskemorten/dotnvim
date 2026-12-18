@@ -1,6 +1,6 @@
 local opt = vim.opt
 
--- Carried over from LazyVim's defaults.
+-- Editing.
 opt.number = true
 opt.relativenumber = true
 opt.signcolumn = "yes"
@@ -17,19 +17,18 @@ opt.splitright = true
 opt.splitbelow = true
 opt.laststatus = 3
 opt.conceallevel = 2
--- Over SSH, leave the clipboard alone so OSC 52 copying works (as LazyVim does).
+-- Over SSH, leave the clipboard alone so OSC 52 copying works.
 opt.clipboard = vim.env.SSH_CONNECTION and "" or "unnamedplus"
 
--- Keep the look and feel from LazyVim.
+-- Looks.
 opt.cursorline = true
 opt.wrap = false
 opt.showmode = false -- lualine shows the mode
 opt.timeoutlen = 300 -- how fast which-key pops up
 opt.confirm = true -- ask to save instead of failing on :q
 opt.shortmess:append({ I = true }) -- empty start screen, no intro message
-opt.fillchars = { eob = " ", diff = "╱" } -- no ~ after the end of the buffer; LazyVim's diff filler
+opt.fillchars = { eob = " ", diff = "╱" } -- no ~ after the end of the buffer; diagonal diff filler
 
--- Your own.
 opt.background = "light"
 opt.colorcolumn = "+1"
 opt.textwidth = 80

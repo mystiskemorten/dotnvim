@@ -1,4 +1,4 @@
--- A small copy of flash.nvim's `s`, current window only.
+-- Jump to any visible spot with `s` and a label, current window only.
 --
 -- Press s and start typing. After the first character every visible match is
 -- highlighted and gets a label right after it. Keep typing to narrow the
@@ -206,8 +206,8 @@ local function draw(matches, target)
 end
 
 -- Set on every jump, since :colorscheme clears highlight groups.
--- Same colours as flash.nvim: the label uses the colorscheme's FlashLabel when
--- it has one (rose-pine does), so it stands out from the IncSearch match.
+-- The label uses the colorscheme's FlashLabel group when it has one (rose-pine
+-- does), so it stands out from the IncSearch match.
 local function set_highlights()
   local has_flash_label = next(vim.api.nvim_get_hl(0, { name = "FlashLabel" })) ~= nil
   vim.api.nvim_set_hl(0, "JumpMatch", { link = "Search", default = true })
