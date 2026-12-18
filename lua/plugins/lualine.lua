@@ -40,6 +40,23 @@ local function gitsigns_diff()
   return { added = status.added, modified = status.changed, removed = status.removed }
 end
 
+-- Number of plugins with an update; click it (or <leader>l) to review them.
+local function plugin_updates()
+  local pack_updates = require("pack_updates")
+  return {
+    function()
+      return "󰚰 " .. pack_updates.count()
+    end,
+    cond = function()
+      return pack_updates.count() > 0
+    end,
+    on_click = pack_updates.update,
+    color = function()
+      return { fg = Snacks.util.color("Special") }
+    end,
+  }
+end
+
 require("lualine").setup({
   options = {
     theme = require("lualine.themes.rose-pine-dawn"),
@@ -61,6 +78,7 @@ require("lualine").setup({
     lualine_x = {
       noice_status("command"),
       noice_status("mode"),
+      plugin_updates(),
       {
         "diff",
         symbols = { added = " ", modified = " ", removed = " " },

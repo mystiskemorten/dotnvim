@@ -5,12 +5,24 @@ local function github(repo)
   return "https://github.com/" .. repo
 end
 
--- After nvim-treesitter updates, its parsers must be updated too.
 vim.api.nvim_create_autocmd("PackChanged", {
   callback = function(event)
-    if event.data.spec.name == "nvim-treesitter" and event.data.kind == "update" then
+    if event.data.kind ~= "update" then
+      return
+    end
+    require("pack_updates").mark_updated(event.data.spec.name)
+    -- After nvim-treesitter updates, its parsers must be updated too.
+    if event.data.spec.name == "nvim-treesitter" then
       vim.cmd("TSUpdate")
     end
+  end,
+})
+
+-- Look for plugin updates once Neovim has started; the count shows in lualine.
+vim.api.nvim_create_autocmd("VimEnter", {
+  once = true,
+  callback = function()
+    require("pack_updates").check()
   end,
 })
 
