@@ -1,3 +1,5 @@
+-- Some defaults adapted from LazyVim (https://github.com/LazyVim/LazyVim, Apache-2.0).
+
 local map = vim.keymap.set
 
 map("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window" })

@@ -1,3 +1,5 @@
+-- Some defaults adapted from LazyVim (https://github.com/LazyVim/LazyVim, Apache-2.0).
+
 -- blink.cmp tells every LSP server about its completion support on its own.
 require("blink.cmp").setup({
   keymap = {

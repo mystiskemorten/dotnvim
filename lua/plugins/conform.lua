@@ -1,3 +1,5 @@
+-- Some defaults adapted from LazyVim (https://github.com/LazyVim/LazyVim, Apache-2.0).
+
 local conform = require("conform")
 
 -- Only use prettier in projects that have a prettier config.

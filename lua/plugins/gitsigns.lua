@@ -1,3 +1,5 @@
+-- Some defaults adapted from LazyVim (https://github.com/LazyVim/LazyVim, Apache-2.0).
+
 -- Git signs and hunk keymaps. The review keymaps
 -- (<leader>gD, <leader>gm, <leader>gM, <leader>gr) live in config/keymaps.lua.
 
