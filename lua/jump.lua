@@ -1,5 +1,8 @@
 -- Jump to any visible spot with `s` and a label, current window only.
 --
+-- Inspired by flash.nvim (https://github.com/folke/flash.nvim, Apache-2.0).
+-- Written from scratch; no flash.nvim code is copied.
+--
 -- Press s and start typing. After the first character every visible match is
 -- highlighted and gets a label right after it. Keep typing to narrow the
 -- matches, or press a label to jump there. Letters that could continue a match

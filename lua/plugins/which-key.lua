@@ -1,3 +1,5 @@
+-- Some defaults adapted from LazyVim (https://github.com/LazyVim/LazyVim, Apache-2.0).
+
 local which_key = require("which-key")
 
 which_key.setup({ preset = "helix" })

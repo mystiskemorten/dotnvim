@@ -1,3 +1,5 @@
+-- Some defaults adapted from LazyVim (https://github.com/LazyVim/LazyVim, Apache-2.0).
+
 local function augroup(name)
   return vim.api.nvim_create_augroup(name, { clear = true })
 end

@@ -1,3 +1,5 @@
+-- Some defaults adapted from LazyVim (https://github.com/LazyVim/LazyVim, Apache-2.0).
+
 -- Path relative to the working directory, shortened to its last 3 parts.
 -- [+] marks unsaved changes.
 local function pretty_path()

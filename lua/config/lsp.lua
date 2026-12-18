@@ -1,3 +1,5 @@
+-- Some defaults adapted from LazyVim (https://github.com/LazyVim/LazyVim, Apache-2.0).
+
 -- LSP servers: the definitions come from nvim-lspconfig, the binaries from Mason.
 -- Java is started separately by nvim-jdtls in ftplugin/java.lua.
 
