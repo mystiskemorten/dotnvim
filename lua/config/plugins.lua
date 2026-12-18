@@ -37,7 +37,6 @@ vim.pack.add({
 
   -- Editing and navigation
   github("folke/snacks.nvim"),
-  github("stevearc/oil.nvim"),
   github("lewis6991/gitsigns.nvim"),
   { src = github("saghen/blink.cmp"), version = vim.version.range("1.*") },
   github("rafamadriz/friendly-snippets"),
@@ -64,7 +63,7 @@ require("plugins.snacks")
 require("plugins.lualine")
 require("plugins.noice")
 require("plugins.which-key")
-require("plugins.oil")
+require("plugins.dir")
 require("plugins.gitsigns")
 require("plugins.blink")
 require("plugins.treesitter")

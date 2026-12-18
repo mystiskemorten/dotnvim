@@ -70,10 +70,6 @@
       "rev": "020b45f4e7ae427bbd1f2379079c13b34319fd3b",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
     },
-    "oil.nvim": {
-      "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
-      "src": "https://github.com/stevearc/oil.nvim"
-    },
     "rose-pine": {
       "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",
       "src": "https://github.com/rose-pine/neovim"
