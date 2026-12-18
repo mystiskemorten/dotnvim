@@ -2,10 +2,6 @@
 
 local map = vim.keymap.set
 
-map("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window" })
-map("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window" })
-map("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window" })
-map("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window" })
 map("n", "<C-Up>", "<cmd>resize +2<cr>", { desc = "Increase Window Height" })
 map("n", "<C-Down>", "<cmd>resize -2<cr>", { desc = "Decrease Window Height" })
 map("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease Window Width" })
@@ -64,9 +60,7 @@ for entry = 1, 9 do
 end
 
 map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit All" })
-map("n", "<leader>l", function()
-  vim.pack.update()
-end, { desc = "Update Plugins" })
+map("n", "<leader>l", "<cmd>packupdate<cr>", { desc = "Update Plugins" })
 
 -- Incremental selection with Neovim's built-in treesitter node objects:
 -- <C-Space> selects the node under the cursor and grows to its parent on
