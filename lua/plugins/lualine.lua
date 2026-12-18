@@ -69,7 +69,7 @@ require("lualine").setup({
     lualine_c = {
       {
         "diagnostics",
-        symbols = { error = " ", warn = " ", info = " ", hint = " " },
+        symbols = { error = " ", warn = " ", info = " ", hint = " " },
       },
       { "filetype", icon_only = true, separator = "", padding = { left = 1, right = 0 } },
       { pretty_path },
@@ -80,7 +80,7 @@ require("lualine").setup({
       plugin_updates(),
       {
         "diff",
-        symbols = { added = " ", modified = " ", removed = " " },
+        symbols = { added = " ", modified = " ", removed = " " },
         source = gitsigns_diff,
       },
     },
@@ -91,7 +91,7 @@ require("lualine").setup({
       {
         "progress",
         fmt = function(str)
-          return " " .. str
+          return " " .. str
         end,
       },
     },
