@@ -1,4 +1,4 @@
--- Git signs and hunk keymaps, as in LazyVim. The review keymaps
+-- Git signs and hunk keymaps. The review keymaps
 -- (<leader>gD, <leader>gm, <leader>gM, <leader>gr) live in config/keymaps.lua.
 
 local gitsigns = require("gitsigns")

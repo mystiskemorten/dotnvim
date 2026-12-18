@@ -31,7 +31,7 @@ require("snacks").setup({
     },
   },
   words = { enabled = true }, -- highlight references to the word under the cursor
-  scroll = { enabled = true }, -- smooth scrolling, as in LazyVim
+  scroll = { enabled = true }, -- smooth scrolling
   indent = { enabled = true }, -- indent guides
   scope = { enabled = true }, -- highlight the current block
 })

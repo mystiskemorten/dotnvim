@@ -13,7 +13,7 @@ require("blink.cmp").setup({
       enabled = true,
     },
   },
-  -- Command-line completion as in LazyVim: the menu only pops up for
+  -- Command-line completion: the menu only pops up for
   -- : commands (not / searches), nothing is preselected, and <Left>/<Right>
   -- keep moving the cursor instead of selecting items.
   cmdline = {

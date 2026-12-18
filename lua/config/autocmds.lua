@@ -2,8 +2,6 @@ local function augroup(name)
   return vim.api.nvim_create_augroup(name, { clear = true })
 end
 
--- ── Carried over from LazyVim ──────────────────────────────────────────────
-
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup("highlight_yank"),
   callback = function()
@@ -60,8 +58,8 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Filetypes from LazyVim's dotfiles extra, plus docker compose files so the
--- compose language server attaches.
+-- Filetypes for dotfiles, plus docker compose files so the compose language
+-- server attaches.
 vim.filetype.add({
   filename = {
     ["vifmrc"] = "vim",
@@ -80,8 +78,6 @@ vim.filetype.add({
 })
 vim.treesitter.language.register("bash", "kitty")
 vim.treesitter.language.register("yaml", "yaml.docker-compose")
-
--- ── Your own ───────────────────────────────────────────────────────────────
 
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("markdown_notes"),
