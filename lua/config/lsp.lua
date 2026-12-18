@@ -6,6 +6,15 @@
 vim.diagnostic.config({
   severity_sort = true,
   virtual_text = { spacing = 4, prefix = "●" },
+  -- Same icons as the diagnostics in lualine.
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = " ",
+      [vim.diagnostic.severity.WARN] = " ",
+      [vim.diagnostic.severity.HINT] = " ",
+      [vim.diagnostic.severity.INFO] = " ",
+    },
+  },
   float = { border = "rounded" },
 })
 
