@@ -9,10 +9,18 @@ local function remember_return_buffer()
   end
 end
 
+-- Opened from an empty, unnamed buffer (plain `nvim`), the listing reuses
+-- that buffer, so there is nothing to switch back to: open a new empty one.
+-- Opened without any buffer to return to (`nvim .`), close the listing with
+-- :quit, like q in help and quickfix (config/autocmds.lua).
 local function return_to_file()
   local buf = vim.w.dir_return_buf
   if not buf or not vim.api.nvim_buf_is_valid(buf) then
-    vim.notify("No file to return to", vim.log.levels.WARN)
+    vim.cmd.quit()
+    return
+  end
+  if vim.bo[buf].filetype == "directory" then
+    vim.cmd.enew()
     return
   end
   vim.api.nvim_win_set_buf(0, buf)
@@ -64,8 +72,8 @@ vim.api.nvim_create_autocmd("FileType", {
     local function map(lhs, rhs, desc)
       vim.keymap.set("n", lhs, rhs, { buffer = event.buf, remap = true, desc = desc })
     end
-    map("q", return_to_file, "Back to File")
-    map("<leader>e", return_to_file, "Back to File")
+    map("q", return_to_file, "Back to File or Close")
+    map("<leader>e", return_to_file, "Back to File or Close")
     map("+", "<Plug>(nvim-dir-up)", "Parent Directory") -- next to - on a Norwegian keyboard
     map("?", "1<Plug>(nvim-dir-up)", "Working Directory")
   end,
